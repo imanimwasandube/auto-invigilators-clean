@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invigilation Assignment System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="file"], textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        textarea {
+            min-height: 100px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Invigilation Assignment System</h1>
+    
+    <div class="instructions">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Upload a DOCX file with the exam schedule (without invigilators and venues)</li>
+            <li>Enter available invigilators (comma-separated)</li>
+            <li>Enter available venues (comma-separated)</li>
+            <li>Click "Generate Invigilation Schedule" to create a PDF with assigned invigilators and venues</li>
+        </ol>
+    </div>
+    
+    <form action="/process" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="docx_file">Upload DOCX File:</label>
+            <input type="file" id="docx_file" name="docx_file" accept=".docx" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="invigilators">Available Invigilators (comma-separated):</label>
+            <textarea id="invigilators" name="invigilators" placeholder="Dr. John Doe, Dr. Jane Smith, Prof. Alan Turing" required></textarea>
+        </div>
+        
+        <button type="submit">Generate Invigilation Schedule</button>
+    </form>
+</body>
+</html> 
